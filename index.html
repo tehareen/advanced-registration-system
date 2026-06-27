@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced User Registration System</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       DARK / LIGHT MODE TOGGLE
+  ═══════════════════════════════════════════ -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+    <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+  </button>
+
+  <!-- ═══════════════════════════════════════════
+       HERO BACKGROUND BLOBS
+  ═══════════════════════════════════════════ -->
+  <div class="bg-blob blob-1" aria-hidden="true"></div>
+  <div class="bg-blob blob-2" aria-hidden="true"></div>
+  <div class="bg-blob blob-3" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN WRAPPER
+  ═══════════════════════════════════════════ -->
+  <main class="page-wrapper">
+    <div class="container py-5">
+
+      <!-- Page Header -->
+      <header class="text-center mb-4 page-header">
+        <div class="brand-badge mb-3">
+          <i class="bi bi-shield-lock-fill me-2"></i>Secure Registration
+        </div>
+        <h1 class="page-title">Create Your Account</h1>
+        <p class="page-subtitle">Join thousands of users. Your data stays private and protected.</p>
+      </header>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrapper mb-4" aria-label="Form completion progress">
+        <div class="progress-labels">
+          <span class="progress-label-text">Form completion</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress custom-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- ─────────────────────────────────────
+           REGISTRATION CARD
+      ───────────────────────────────────── -->
+      <div class="form-card">
+
+        <form id="registrationForm" novalidate autocomplete="off">
+
+          <!-- ── ROW 1: Full Name + Email ── -->
+          <div class="row g-4">
+
+            <!-- Full Name -->
+            <div class="col-md-6">
+              <div class="field-group" id="group-fullName">
+                <label class="field-label" for="fullName">
+                  <i class="bi bi-person-fill field-icon"></i>Full Name
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-shell">
+                  <input
+                    type="text"
+                    class="form-field"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="e.g. Alice Johnson"
+                    maxlength="60"
+                    autocomplete="name"
+                    aria-required="true"
+                    aria-describedby="fullName-error fullName-counter"
+                  />
+                  <span class="field-status-icon" aria-hidden="true"></span>
+                </div>
+                <div class="field-meta">
+                  <span class="error-msg" id="fullName-error" role="alert"></span>
+                  <span class="char-counter" id="fullName-counter" aria-live="polite">0 / 60</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+              <div class="field-group" id="group-email">
+                <label class="field-label" for="email">
+                  <i class="bi bi-envelope-fill field-icon"></i>Email Address
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-shell">
+                  <input
+                    type="email"
+                    class="form-field"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    aria-required="true"
+                    aria-describedby="email-error"
+                  />
+                  <span class="field-status-icon" aria-hidden="true"></span>
+                </div>
+                <span class="error-msg" id="email-error" role="alert"></span>
+              </div>
+            </div>
+
+          </div><!-- /row 1 -->
+
+          <!-- ── ROW 2: Phone + Date of Birth ── -->
+          <div class="row g-4 mt-0">
+
+            <!-- Phone -->
+            <div class="col-md-6">
+              <div class="field-group" id="group-phone">
+                <label class="field-label" for="phone">
+                  <i class="bi bi-telephone-fill field-icon"></i>Phone Number
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-shell">
+                  <input
+                    type="tel"
+                    class="form-field"
+                    id="phone"
+                    name="phone"
+                    placeholder="10-digit number"
+                    maxlength="10"
+                    autocomplete="tel"
+                    aria-required="true"
+                    aria-describedby="phone-error"
+                  />
+                  <span class="field-status-icon" aria-hidden="true"></span>
+                </div>
+                <span class="error-msg" id="phone-error" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="col-md-6">
+              <div class="field-group" id="group-dob">
+                <label class="field-label" for="dob">
+                  <i class="bi bi-calendar3 field-icon"></i>Date of Birth
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-shell">
+                  <input
+                    type="date"
+                    class="form-field"
+                    id="dob"
+                    name="dob"
+                    aria-required="true"
+                    aria-describedby="dob-error"
+                  />
+                  <span class="field-status-icon" aria-hidden="true"></span>
+                </div>
+                <span class="error-msg" id="dob-error" role="alert"></span>
+              </div>
+            </div>
+
+          </div><!-- /row 2 -->
+
+          <!-- ── ROW 3: Gender + Country ── -->
+          <div class="row g-4 mt-0">
+
+            <!-- Gender -->
+            <div class="col-md-6">
+              <div class="field-group" id="group-gender">
+                <label class="field-label" for="gender">
+                  <i class="bi bi-people-fill field-icon"></i>Gender
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-shell select-shell">
+                  <select class="form-field" id="gender" name="gender" aria-required="true" aria-describedby="gender-error">
+                    <option value="">Select gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="non-binary">Non-binary</option>
+                    <option value="prefer-not">Prefer not to say</option>
+                  </select>
+                  <i class="bi bi-chevron-down select-chevron" aria-hidden="true"></i>
+                  <span class="field-status-icon" aria-hidden="true"></span>
+                </div>
+                <span class="error-msg" id="gender-error" role="alert"></span>
+              </div>
+            </div>
+
+            <!-- Country -->
+            <div class="col-md-6">
+              <div class="field-group" id="group-country">
+                <label class="field-label" for="country">
+                  <i class="bi bi-globe2 field-icon"></i>Country
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-shell select-shell">
+                  <select class="form-field" id="country" name="country" aria-required="true" aria-describedby="country-error">
+                    <option value="">Select country</option>
+                  </select>
+                  <i class="bi bi-chevron-down select-chevron" aria-hidden="true"></i>
+                  <span class="field-status-icon" aria-hidden="true"></span>
+                </div>
+                <span class="error-msg" id="country-error" role="alert"></span>
+              </div>
+            </div>
+
+          </div><!-- /row 3 -->
+
+          <!-- ── ROW 4: Password + Confirm Password ── -->
+          <div class="row g-4 mt-0">
+
+            <!-- Password -->
+            <div class="col-md-6">
+              <div class="field-group" id="group-password">
+                <label class="field-label" for="password">
+                  <i class="bi bi-lock-fill field-icon"></i>Password
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-shell">
+                  <input
+                    type="password"
+                    class="form-field"
+                    id="password"
+                    name="password"
+                    placeholder="Min. 8 characters"
+                    autocomplete="new-password"
+                    aria-required="true"
+                    aria-describedby="password-error password-strength-label"
+                  />
+                  <button type="button" class="toggle-pwd" id="togglePassword" aria-label="Show password">
+                    <i class="bi bi-eye-fill" id="togglePasswordIcon"></i>
+                  </button>
+                </div>
+                <span class="error-msg" id="password-error" role="alert"></span>
+
+                <!-- Strength Meter -->
+                <div class="strength-meter mt-2" id="strengthMeter" aria-hidden="true">
+                  <div class="strength-bars">
+                    <div class="strength-bar" id="sb1"></div>
+                    <div class="strength-bar" id="sb2"></div>
+                    <div class="strength-bar" id="sb3"></div>
+                    <div class="strength-bar" id="sb4"></div>
+                  </div>
+                  <span class="strength-label" id="strengthLabel" aria-live="polite"></span>
+                </div>
+
+                <!-- Password Requirements Checklist -->
+                <ul class="pwd-checklist mt-2" id="pwdChecklist" aria-label="Password requirements">
+                  <li id="chk-len"  ><i class="bi bi-x-circle-fill"></i> At least 8 characters</li>
+                  <li id="chk-upper"><i class="bi bi-x-circle-fill"></i> One uppercase letter</li>
+                  <li id="chk-lower"><i class="bi bi-x-circle-fill"></i> One lowercase letter</li>
+                  <li id="chk-num"  ><i class="bi bi-x-circle-fill"></i> One number</li>
+                  <li id="chk-spec" ><i class="bi bi-x-circle-fill"></i> One special character</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="col-md-6">
+              <div class="field-group" id="group-confirmPassword">
+                <label class="field-label" for="confirmPassword">
+                  <i class="bi bi-lock-fill field-icon"></i>Confirm Password
+                  <span class="required-star" aria-hidden="true">*</span>
+                </label>
+                <div class="input-shell">
+                  <input
+                    type="password"
+                    class="form-field"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    aria-required="true"
+                    aria-describedby="confirmPassword-error"
+                  />
+                  <button type="button" class="toggle-pwd" id="toggleConfirm" aria-label="Show confirm password">
+                    <i class="bi bi-eye-fill" id="toggleConfirmIcon"></i>
+                  </button>
+                  <span class="field-status-icon" aria-hidden="true"></span>
+                </div>
+                <span class="error-msg" id="confirmPassword-error" role="alert"></span>
+              </div>
+            </div>
+
+          </div><!-- /row 4 -->
+
+          <!-- ── Terms & Conditions ── -->
+          <div class="row mt-4">
+            <div class="col-12">
+              <div class="field-group" id="group-terms">
+                <label class="terms-label" for="terms">
+                  <input type="checkbox" id="terms" name="terms" class="terms-checkbox" aria-required="true" aria-describedby="terms-error" />
+                  <span class="terms-box"></span>
+                  <span class="terms-text">
+                    I agree to the
+                    <button type="button" class="terms-link" data-bs-toggle="modal" data-bs-target="#termsModal">Terms &amp; Conditions</button>
+                    and
+                    <button type="button" class="terms-link" data-bs-toggle="modal" data-bs-target="#termsModal">Privacy Policy</button>
+                  </span>
+                </label>
+                <span class="error-msg d-block mt-1" id="terms-error" role="alert"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Action Buttons ── -->
+          <div class="row mt-4 g-3">
+            <div class="col-12 col-sm-8">
+              <button type="submit" class="btn-submit w-100" id="submitBtn">
+                <span class="btn-text">
+                  <i class="bi bi-person-check-fill me-2"></i>Create Account
+                </span>
+                <span class="btn-spinner d-none">
+                  <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  Creating account…
+                </span>
+              </button>
+            </div>
+            <div class="col-12 col-sm-4">
+              <button type="button" class="btn-reset w-100" id="resetBtn">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+              </button>
+            </div>
+          </div>
+
+        </form>
+      </div><!-- /form-card -->
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+       SUCCESS MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content success-modal-content">
+        <div class="modal-body p-0">
+
+          <!-- Animated checkmark header -->
+          <div class="success-header">
+            <div class="check-ring" aria-hidden="true">
+              <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+              </svg>
+            </div>
+            <h2 class="success-heading" id="successModalLabel">Account Created!</h2>
+            <p class="success-subheading">Welcome aboard — here's your profile summary</p>
+          </div>
+
+          <!-- Summary of submitted data -->
+          <div class="success-body" id="summaryContent">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="success-footer">
+            <button type="button" class="btn-modal-close" data-bs-dismiss="modal">
+              <i class="bi bi-house-fill me-2"></i>Back to Home
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TERMS & CONDITIONS MODAL
+  ═══════════════════════════════════════════ -->
+  <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content terms-modal-content">
+        <div class="modal-header terms-modal-header">
+          <h5 class="modal-title" id="termsModalLabel">
+            <i class="bi bi-file-text-fill me-2"></i>Terms &amp; Conditions
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body terms-modal-body">
+          <p><strong>Last updated: June 2025</strong></p>
+          <p>By registering, you agree to comply with and be bound by the following terms and conditions of use.</p>
+          <h6>1. User Responsibilities</h6>
+          <p>You are responsible for maintaining the confidentiality of your account credentials. Any activity under your account is your responsibility.</p>
+          <h6>2. Privacy</h6>
+          <p>Your personal data is encrypted and stored securely. We do not sell or share your information with third parties without your explicit consent.</p>
+          <h6>3. Acceptable Use</h6>
+          <p>You agree not to use this service for unlawful purposes or in a way that infringes the rights of others.</p>
+          <h6>4. Termination</h6>
+          <p>We reserve the right to suspend or terminate accounts that violate these terms.</p>
+        </div>
+        <div class="modal-footer terms-modal-footer">
+          <button type="button" class="btn-terms-accept" data-bs-dismiss="modal" id="acceptTermsBtn">
+            <i class="bi bi-check-circle-fill me-1"></i>I Understand
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom Script -->
+  <script src="script.js"></script>
+</body>
+</html>
