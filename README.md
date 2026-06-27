@@ -179,4 +179,4 @@ netlify deploy --dir . --prod
 
 ---
 
-*Built as a frontend internship portfolio project — June 2025*
+*Built as a frontend internship portfolio project — 2026*
